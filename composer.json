@@ -1,6 +1,6 @@
 {
-    "name": "dashmedia/googleMap",
-    "description": "",
+    "name": "dashmedia/googlemap",
+    "description": "MODX output modifier that turns a street address into a Google Maps static map image",
     "type": "modx-package",
     "keywords": ["modx","googlemap"],
     "homepage": "https://github.com/DashMedia/modx-google-map",
@@ -18,18 +18,6 @@
         "source": "https://github.com/DashMedia/modx-google-map.git"
     },
     "require": {
-        "php": ">=5.3"
-    },
-    "autoload": {
-        "classmap":["model/"]
-    },
-    "extra": {
-        "package_name": "googleMap",
-        "namespace": "googlemap",
-        "version": "1.0.6",
-        "release": "pl",
-        "category": "Google Map",
-        "docs_path": "docs/",
-        "seeds_path": ["model/seeds/"]
+        "php": ">=7.4"
     }
 }

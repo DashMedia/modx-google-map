@@ -26,8 +26,20 @@ key - Google Maps API v3 Key, note that static maps must be enabled
 
 `address` is the only REQUIRED variable, you may also set the system setting `googlemap.api_key` as a default so you do not need to pass through a Google API key to the snippet every time
 
+With no key in the tag or the settings, Google will not show the map, and the MODX error log says which setting to fill in.
+
+Needs MODX 2.8.10 or newer, or MODX 3, and PHP 7.4 or newer.
+
+## Building a package
+
+GitHub Actions builds the package and tests it on MODX 2.8 and 3, on every pull request and every push to `master`. Download `package` from the run's page and unzip it to get the `.transport.zip`. To install it, upload that file in the MODX manager under Extras > Installer.
+
+To build one by hand, with any MODX 2.8 site:
+
+```
+php _build/build.php /path/to/modx
+```
+
+The version number is in `_build/build.config.php`.
+
 Contributors: Jason Carney, Josh Curtis, Jonathan Haslett
-
-## Building this package (using Repoman)
-
-This package can be compiled using [Repoman by Craftsman Coding](https://github.com/craftsmancoding/repoman). 

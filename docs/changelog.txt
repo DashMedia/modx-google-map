@@ -1,5 +1,12 @@
 Changelog for googleMap
 
+googleMap 1.0.7-pl
+---------------------------------
+- Every map address is the same as in 1.0.6
+- With no API key in the tag or the settings, the MODX error log now says which setting to fill in
+- No more PHP warnings when the key is missing, when the output modifier has no options, or when an option has no value
+- Tested on MODX 2.8.10 and MODX 3, with PHP 7.4 to 8.5
+
 googleMap 1.0.6-pl
 ---------------------------------
 - BUG FIX: Not adding system setting on install.
