@@ -14,4 +14,3 @@ return array(
 		'area' 		=> 'googlemap:default'
     ),
 );
-/*EOF*/

@@ -24,17 +24,14 @@
  *
  * @package googlemap
  */
-// Your core_path will change depending on whether your code is running on your development environment
-// or on a production environment (deployed via a Transport Package).  Make sure you follow the pattern
-// outlined here. See https://github.com/craftsmancoding/repoman/wiki/Conventions for more info
-$core_path = $modx->getOption('googlemap.core_path', null, MODX_CORE_PATH.'components/googlemap/');
-include_once $core_path .'/vendor/autoload.php';
+
+$settings = array();
 if(isset($options) && !is_null($options)){
 	//options included, execute as output modifier
 	$options = explode(",", $options);
 	foreach ($options as $key => $value) {
 		$line = explode("=", $value);
-		$settings[$line[0]] = $line[1];
+		$settings[$line[0]] = isset($line[1]) ? $line[1] : '';
 	}
 	if (isset($input) && !is_null($input)) {
 		$settings['address'] = $input;
@@ -56,7 +53,7 @@ if(empty($settings['key'])){
 
 if(empty($settings['key'])){
 	//stil no key, check old google_api_key setting
-	$settings['key'] = $modx->getOption('google_api_key');
+	$settings['key'] = $modx->getOption('google_api_key', null, '');
 }
 
 //we now have a setings array populated
@@ -66,6 +63,10 @@ foreach ($required as $key => $value) {
 		return "googleMap Error: Missing Required Option: ".$value;
 	}
 }
+if(empty($settings['key'])){
+	$modx->log($modx::LOG_LEVEL_ERROR, '[googleMap] No Google Maps API key, so Google will not show the map. Fill in the googlemap.api_key system setting.');
+}
+
 //we have all settings required, set defaults for any missing
 $defaults = array(
 	'w' => 435,

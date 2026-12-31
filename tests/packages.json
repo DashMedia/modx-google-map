@@ -1,0 +1,12 @@
+{
+    "published": {
+        "signature": "googlemap-1.0.6-pl",
+        "id": "99066865-984f-44cd-8c13-52c01173cc9a",
+        "sha256": "85fe7e22a2c79a2f33830f3b59f81f20632215fbfc3f1ee26626594fffc13afa",
+        "name": "googleMap"
+    },
+    "needs": [],
+    "defaults": {
+        "googlemap.api_key": ""
+    }
+}
